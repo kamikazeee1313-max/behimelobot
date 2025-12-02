@@ -13,8 +13,8 @@ const Player = () => {
   const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
-    if (currentTrack) {
-      audioRef.current.src = currentTrack.url;
+    if (currentTrack && currentTrack.url) {
+      audioRef.current.src = `/${currentTrack.url}`;
       if (isPlaying) {
         audioRef.current.play().catch(e => console.error("Playback error: ", e));
       }

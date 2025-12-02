@@ -8,11 +8,20 @@ const usePlayerStore = create((set, get) => ({
   duration: 0,
   actions: {
     play: (track, tracklist) => {
-      const newState = { currentTrack: track, isPlaying: true };
-      if (tracklist) {
-        newState.tracklist = tracklist;
+      const { currentTrack: current } = get();
+      if (current?.id !== track.id) {
+        set({ 
+          currentTrack: track, 
+          isPlaying: true, 
+          currentTime: 0,
+          duration: 0
+        });
+        if (tracklist) {
+          set({ tracklist });
+        }
+      } else {
+        get().actions.togglePlay();
       }
-      set(newState);
     },
     pause: () => set({ isPlaying: false }),
     togglePlay: () => set((state) => ({ isPlaying: !state.isPlaying })),
@@ -22,9 +31,9 @@ const usePlayerStore = create((set, get) => ({
       const { tracklist, currentTrack } = get();
       if (tracklist.length > 0) {
         const currentIndex = tracklist.findIndex(t => t.id === currentTrack.id);
-        const nextTrack = tracklist[currentIndex + 1];
+        const nextTrack = tracklist[(currentIndex + 1) % tracklist.length];
         if (nextTrack) {
-          set({ currentTrack: nextTrack, isPlaying: true });
+          get().actions.play(nextTrack);
         }
       }
     },
@@ -32,9 +41,9 @@ const usePlayerStore = create((set, get) => ({
       const { tracklist, currentTrack } = get();
       if (tracklist.length > 0) {
         const currentIndex = tracklist.findIndex(t => t.id === currentTrack.id);
-        const previousTrack = tracklist[currentIndex - 1];
+        const previousTrack = tracklist[(currentIndex - 1 + tracklist.length) % tracklist.length];
         if (previousTrack) {
-          set({ currentTrack: previousTrack, isPlaying: true });
+          get().actions.play(previousTrack);
         }
       }
     },
