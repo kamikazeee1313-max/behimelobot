@@ -1,52 +1,23 @@
-# Behimelobot PWA Blueprint
+# Melodify - A Music Streaming App
 
 ## Overview
 
-Behimelobot is a Progressive Web App (PWA) that allows users to stream music from the Melodify service. It is a modern, responsive, and performant application built with React, Vite, and Tailwind CSS.
+This document outlines the blueprint for Melodify, a modern and stylish music streaming application built with React. Melodify provides a seamless and immersive listening experience, allowing users to discover new music, create playlists, and enjoy their favorite tracks.
 
-## Features
+## Core Features
 
-*   **Music Streaming:** Users can search for and play music.
-*   **Playlists:** Users can browse curated playlists and categories.
-*   **Player:** A full-featured music player with a glassmorphism UI and audio visualizer.
-*   **Offline Access:** The app will be a PWA, allowing for offline access and installation on devices.
-*   **State Management:** Global state management is handled by Zustand, and server state is managed with React Query.
+*   **Beautiful & Intuitive UI:** A visually stunning and user-friendly interface that makes music discovery and playback a joy.
+*   **Responsive Design:** A fully responsive layout that adapts to any screen size, providing a consistent experience on both mobile and web.
+*   **Modern Components:** A rich set of modern UI components, including interactive icons, buttons, sliders, and carousels.
+*   **Advanced Styling:** A sophisticated and polished design featuring a vibrant color palette, expressive typography, subtle textures, and multi-layered drop shadows.
+*   **Accessibility (A11Y):** Built with accessibility in mind to empower all users, regardless of their abilities.
+*   **Routing & Navigation:** A clear and intuitive navigation system powered by `react-router-dom`.
 
-## Project Structure
+## Tech Stack
 
-```
-/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── hooks/
-│   ├── navigation/
-│   │   └── AppNavigator.js
-│   ├── screens/
-│   │   ├── HomeScreen.js
-│   │   └── PlayerScreen.js
-│   ├── services/
-│   │   └── MelodifyService.js
-│   ├── stores/
-│   │   └── PlayerStore.js
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .gitignore
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
-## Current Plan
-
-1.  **Port `Melodify.js`:** Convert the provided Node.js code to a browser-compatible `MelodifyService.js` using `fetch`.
-2.  **Set up State Management:** Create a `PlayerStore.js` using Zustand for player state.
-3.  **Implement Routing:** Configure `AppNavigator.js` with `react-router-dom`.
-4.  **Build UI:**
-    *   Create the `HomeScreen` to display music categories.
-    *   Create the `PlayerScreen` with a glassmorphism UI and player controls.
-5.  **Assemble the App:** Combine all the pieces in `App.jsx` and `main.jsx`, including providers for React Query.
-6.  **Styling:** Set up Tailwind CSS for styling the application.
+*   **Frontend:** React, Vite
+*   **Styling:** Tailwind CSS
+*   **State Management:** Zustand
+*   **Data Fetching:** React Query
+*   **Routing:** `react-router-dom`
+*   **Linting:** ESLint
